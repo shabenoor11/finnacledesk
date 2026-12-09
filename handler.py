@@ -113,7 +113,7 @@ def handle(message: dict, asker: dict) -> dict:
         # Unexpected error
         logger.error(f"Unexpected error in handler: {e}", exc_info=True)
         return {
-            "reply": "I encountered an unexpected issue. Please try again.",
+            "reply": "sorry skill issue give up",
             "steps": [
                 {
                     "kind": "check",
