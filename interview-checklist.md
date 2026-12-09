@@ -36,10 +36,10 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1. the chat page takes questions one needs to ask as input, server takes request and the handler acknowledges them.
-2.
+2. because give us a satisctory answer by justifying with proper rules
 3.
 4. 3 trials of short intervals then it terminates displaying the message, we checked this by switching off our wifi
 5. the project uses fake data which is given of the employee and the env stores api keys 
-6.
+6. we used hashing in module for indexing
 7. the cost and time depends on the no. of tokebns used and how much data processed by them
 8. i built project by refering to modules which had different features and git saved the progress as it was connected with the responses from the terminal
