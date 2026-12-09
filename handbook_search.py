@@ -67,7 +67,51 @@ def search(question: str) -> List[dict]:
     with rule_id, title, text and source (from the passage's metadata), and score: how close it is,
     from 0 to 1, which is 1 minus the cosine distance Chroma returns.
     """
-    raise NotImplementedError("Module 2: fill in search()")
+    # Step 1: Embed the question to get its vector
+    embedding = embed_question(question)
+    
+    # Step 2: Open the Chroma collection
+    collection = open_collection()
+    
+    # Step 3: Get the collection size
+    count = collection.count()
+    
+    # Step 4: Calculate how many results to request (handle small indexes)
+    n_results = min(TOP_K, count)
+    
+    # Step 5: Query Chroma for the closest passages
+    results = collection.query(
+        query_embeddings=[embedding],
+        n_results=n_results
+    )
+    
+    # Step 6: Extract the parallel lists from results (Chroma returns nested lists)
+    ids = results["ids"][0]
+    distances = results["distances"][0]
+    metadatas = results["metadatas"][0]
+    
+    # Step 7: Build the passages list by zipping together ids, distances, and metadatas
+    passages = []
+    for rule_id, distance, metadata in zip(ids, distances, metadatas):
+        # Extract fields from metadata
+        title = metadata["title"]
+        text = metadata["text"]
+        source = metadata["source"]
+        
+        # Convert cosine distance to similarity score (0 to 1)
+        score = max(0.0, 1.0 - distance)
+        
+        # Build passage dict
+        passages.append({
+            "rule_id": rule_id,
+            "title": title,
+            "text": text,
+            "source": source,
+            "score": score
+        })
+    
+    # Step 8: Return the passages (already in best-first order from Chroma)
+    return passages
 
 
 def found_rule_ids(reply: str, passages: List[dict]) -> List[str]:
@@ -76,4 +120,22 @@ def found_rule_ids(reply: str, passages: List[dict]) -> List[str]:
     A rule ID the search didn't find (for example a made-up FIN-099) is never in the list, so the desk
     never shows it as a source.
     """
-    raise NotImplementedError("Module 2: fill in found_rule_ids()")
+    # Step 1: Extract all rule IDs mentioned in the reply using the RULE_ID pattern
+    mentioned_ids = RULE_ID.findall(reply)
+    
+    # Step 2: Build a set of rule IDs that the search actually found (for fast lookup)
+    found_ids = {p["rule_id"] for p in passages}
+    
+    # Step 3: Create result list and seen set for deduplication
+    result = []
+    seen = set()
+    
+    # Step 4: Iterate through mentioned IDs, keeping only those the search found
+    for rule_id in mentioned_ids:
+        # Only include if the search found it AND we haven't added it yet
+        if rule_id in found_ids and rule_id not in seen:
+            result.append(rule_id)
+            seen.add(rule_id)
+    
+    # Step 5: Return the filtered list
+    return result
