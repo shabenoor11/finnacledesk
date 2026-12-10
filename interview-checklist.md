@@ -37,7 +37,7 @@ For each question, write two or three sentences in your own words, with one real
 
 1. the chat page takes questions one needs to ask as input, server takes request and the handler acknowledges them.
 2. because give us a satisctory answer by justifying with proper rules
-3.
+3. the agent contains claim tools which are not allowed to tak the employee id
 4. 3 trials of short intervals then it terminates displaying the message, we checked this by switching off our wifi
 5. the project uses fake data which is given of the employee and the env stores api keys 
 6. we used hashing in module for indexing
