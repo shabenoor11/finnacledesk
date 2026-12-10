@@ -35,7 +35,7 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1. the chat page takes questions one needs to ask as input, server takes request and the handler acknowledges them.
+1. the chat page takes questions one needs to ask as input, server takes request and the handler acknowledges them. also takes claims, contains tools which troubleshoot problems
 2. because give us a satisctory answer by justifying with proper rules
 3. the agent contains claim tools which are not allowed to tak the employee id
 4. 3 trials of short intervals then it terminates displaying the message, we checked this by switching off our wifi
