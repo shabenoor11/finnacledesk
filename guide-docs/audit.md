@@ -96,3 +96,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "yes"
 **Done:** Wrote code-generation-plan.md with 22 steps: Part 1 implements guard.py with regex pattern for staff IDs (steps 1-6), Part 2 implements agent.py with LangGraph StateGraph including State TypedDict, model_step, tool_step, routing function, graph building and execution (steps 7-17), Part 3 runs all tests (steps 18-22).
 **Decision:** Code generation plan approved. Starting implementation now.
+
+## Code and Test Run, 2026-12-10T15:01:44Z
+**Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE \"AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_\". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message \"Module 3b: the guard and the agent\"."
+**Done:** Implemented guard.py with regex pattern `\b[Ee]\d{3}\b` to find and refuse other employee IDs (steps 1-6 complete). Implemented agent.py with async model_node and tool_node functions, LangGraph StateGraph with routing, proper state management only in nodes, exception handling in tool calls (steps 7-17 complete). Ran pytest: all 12 tests passed in 35.81s. Verified guard refusal works with no AI/tool calls. All code generation plan steps complete (steps 18-22).
+**Decision:** All tests pass. Ready to stage and commit.
