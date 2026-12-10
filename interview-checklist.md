@@ -39,7 +39,7 @@ For each question, write two or three sentences in your own words, with one real
 2. because give us a satisctory answer by justifying with proper rules
 3. the agent contains claim tools which are not allowed to tak the employee id
 4. 3 trials of short intervals then it terminates displaying the message, we checked this by switching off our wifi
-5. the project uses fake data which is given of the employee and the env stores api keys 
+5. the project uses fake data which is given of the employee and the env stores api keys. the answer cannot be taken from the message 
 6. we used hashing in module for indexing
 7. the cost and time depends on the no. of tokebns used and how much data processed by them
 8. i built project by refering to modules which had different features and git saved the progress as it was connected with the responses from the terminal
