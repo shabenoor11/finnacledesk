@@ -1,2 +1,0 @@
-First: Decision recorded: approved
-Second: Decision already recorded: approved. Nothing was changed.
