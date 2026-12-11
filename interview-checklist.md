@@ -69,7 +69,7 @@ Mod 3b: We use graph workflow to control the agent's execution and also check pa
 
 Mod 4: A decision table read from a file and Set of vendor-date pairs
 
-Mod 5: duplicate checks are done here if there are to many checks needed to be done
+Mod 5: here duplicate checks are done here if there are to many checks needed to be done
 
 7. 
 Mod 1,2: the cost and time depends on the no. of tokebns used and how much data processed by them and the latency helps us know the time taken. we use some tools to check the token usage and time req also.
