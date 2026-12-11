@@ -36,14 +36,20 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1. 
-Mod 1: the chat page takes questions as input from the users, server takes request and the handler acknowledges them. further the app uses certain tools to perform oprations. so overall our app follows a client server approach where every thing works separately to keep it simple.
+Mod 1: the chat page takes questions as input from the users, server takes request and the backend controls it through the handler acknowledges them. further the app uses certain tools to perform oprations. so overall our app follows a client server approach where every thing works separately to keep it simple.
 
 Mod 3a: we used controlled claims, contains tools which help us solve problems where one employee cannot claim an other employees id or details so they validate claims from users.
 
 Mod 3b: we use workflow using graph. The graph contains a model step, a tool step, an edge that checks the execution limit. this helps the ai to choose a tool and control the path.
 
+Mod 6: the system retrieves information, applies validation, rules and then returns a response
+
+All of these form the architechture and help use build an easy to use model
+
 2.
 Mod 2: We used RAG. our system checks the handbook content by vector similarity and then answers the users questions based on the best matching result it can find in the handbook. also give us a satisfactory answer by justifying with proper rules.
+
+Mod  6: we retrieve information from handbook, we validate the references and test the system against expected outputs. We use evals to check that the system produces appropriate answers.
 
 3.
 Mod 3a: the agent contains claim tools which are not allowed to take an other employees id
@@ -74,7 +80,12 @@ Mod 5: here duplicate checks are done here if there are to many checks needed to
 7. 
 Mod 1,2: the cost and time depends on the no. of tokebns used and how much data processed by them and the latency helps us know the time taken. we use some tools to check the token usage and time req also.
 
-we add a app now line along with the keys in the .eval file to set the date i.e. limit of say 30 days for example.
+Mod 4: we add a app now line along with the keys in the .eval file to set the date i.e. limit of say 30 days for example.
+
+Mod 6: instead of using tokens and keys for gemini calls we restrict their use by making use of evals where we retrieve data that is already existing and reuse it
 
 8. i built project by refering to modules which had different features and git saved the progress as it was connected with the responses from the terminal
 here we made duplicate check and also deadline, compared the receipts that we uploadec and filed them 
+We reviewed requirements, checked generated code.
+We ran reggression tests in the 6th module
+We also used Kiro that is our AI assistant.
