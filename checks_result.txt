@@ -1,0 +1,50 @@
+======================================================================
+MODULE 5 VERIFICATION
+======================================================================
+
+1. Running tests/test_module5.py...
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\shabe\Workspaces\finnacledesk
+configfile: pyproject.toml
+plugins: anyio-4.16.0, langsmith-0.15.1
+collected 9 items
+
+tests\test_module5.py .........                                          [100%]
+
+============================== 9 passed in 0.14s ==============================
+
+Status: PASS
+
+2. Running all tests (uv run pytest)...
+...........................................................              [100%]
+59 passed in 78.95s (0:01:18)
+Status: PASS
+
+3. Getting approval links...
+Found waiting claim: EXP-0035
+Approve: http://127.0.0.1:8000/approve?t=EXP-0035.approve.1797139682.4aab8f0807b46aeacd3a137712ca7f7b4a51e71f8750223bba9a33306158534e
+Reject:  http://127.0.0.1:8000/approve?t=EXP-0035.reject.1797139682.891e1090220d5c2433cb543b3907057461cd58b774768f19d346f5fd0b0cbb3c
+Status: PASS
+
+4. Running check.py...
+
+PASS: handle() returns a reply
+
+PASS: Handbook index exists
+
+PASS: data/approval.key is listed in .gitignore
+
+============================================================
+
+Results: 9/9 checks passed
+Status: FAIL
+
+======================================================================
+SUMMARY
+======================================================================
+1. Module 5 tests: PASS
+2. All tests: PASS
+3. Approval links: PASS
+4. check.py: FAIL
+======================================================================

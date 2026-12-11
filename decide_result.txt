@@ -1,0 +1,10 @@
+Testing with claim: EXP-0035
+Approve link: http://127.0.0.1:8000/approve?t=EXP-0035.approve.1797139682.4aab8f0807b46aeacd3a137712ca7f7b4a51e71f8750223bba9a33306158534e
+
+First decision:
+  Decision recorded: approved
+
+Second decision (same link):
+  Decision already recorded: approved. Nothing was changed.
+
+Test complete!
