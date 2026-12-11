@@ -35,15 +35,46 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1. the chat page takes questions one needs to ask as input, server takes request and the handler acknowledges them. also takes claims, contains tools which troubleshoot problems
-2. because give us a satisctory answer by justifying with proper rules
-3. the agent contains claim tools which are not allowed to tak the employee id
-the agent is not allowed to reject or approve any of the claims that exceed the limit they are sent for manager approval.
-4. 3 trials of short intervals then it terminates displaying the message, we checked this by switching off our wifi
-5. the project uses fake data which is given of the employee and the env stores api keys. the answer cannot be taken from the message 
-6. we used hashing in module for indexing
-duplicate checks are done here if there are to many checks needed to be done
-7. the cost and time depends on the no. of tokebns used and how much data processed by them
+1. 
+Mod 1: the chat page takes questions as input from the users, server takes request and the handler acknowledges them. further the app uses certain tools to perform oprations. so overall our app follows a client server approach where every thing works separately to keep it simple.
+
+Mod 3a: we used controlled claims, contains tools which help us solve problems where one employee cannot claim an other employees id or details so they validate claims from users.
+
+Mod 3b: we use workflow using graph. The graph contains a model step, a tool step, an edge that checks the execution limit. this helps the ai to choose a tool and control the path.
+
+2.
+Mod 2: We used RAG. our system checks the handbook content by vector similarity and then answers the users questions based on the best matching result it can find in the handbook. also give us a satisfactory answer by justifying with proper rules.
+
+3.
+Mod 3a: the agent contains claim tools which are not allowed to take an other employees id
+
+Mod 3b: the id pattern is checked of the staff ids before any ai call and this prevents unauthorised access
+
+Mod 4: the agent is not allowed to reject or approve any of the claims that exceed the limit they are sent for manager approval.
+
+Mod 5: we use a controlled claim approval workflow. We only do once using a conditional update and a signature generated from a hash
+
+4.
+Mod 1 : when api model fails our appication takes 3 trials of short intervals time of each increases then it terminates displaying the apology message, we checked this by switching off our wifi
+
+5. 
+Mod 1: the app uses fake data of the employee and the .env stores api keys instead of hardcoding it directly in code. 
+
+Mod 3a: the fake data is made and api key is stored in env nd not in the code to provide security and privacy 
+
+6. 
+Mod 2: We used vector similarity, the best k kept (top-k) and rule id check 
+
+Mod 3b: We use graph workflow to control the agent's execution and also check patterns of the staff ids
+
+Mod 4: A decision table read from a file and Set of vendor-date pairs
+
+Mod 5: duplicate checks are done here if there are to many checks needed to be done
+
+7. 
+Mod 1,2: the cost and time depends on the no. of tokebns used and how much data processed by them and the latency helps us know the time taken. we use some tools to check the token usage and time req also.
+
 we add a app now line along with the keys in the .eval file to set the date i.e. limit of say 30 days for example.
+
 8. i built project by refering to modules which had different features and git saved the progress as it was connected with the responses from the terminal
 here we made duplicate check and also deadline, compared the receipts that we uploadec and filed them 
